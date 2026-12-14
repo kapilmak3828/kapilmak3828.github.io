@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.log
 .env*
+
+# .env holds only public EmailJS IDs (safe to publish); secrets go in .env.local
+!.env
