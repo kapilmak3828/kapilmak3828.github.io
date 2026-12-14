@@ -25,6 +25,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_VOICE_URL: ${{ vars.VITE_VOICE_URL }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.VITE_EMAILJS_PUBLIC_KEY }}
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_KAPIL: ${{ vars.VITE_EMAILJS_TEMPLATE_KAPIL }}
+          VITE_EMAILJS_TEMPLATE_THANKS: ${{ vars.VITE_EMAILJS_TEMPLATE_THANKS }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

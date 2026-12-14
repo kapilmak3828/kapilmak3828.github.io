@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kapil Makhija · Salesforce Developer</title>
-  <meta name="description" content="Kapil Makhija — Salesforce Developer with 3+ years in Salesforce CPQ, Billing and Revenue Cloud, building end-to-end Quote-to-Cash with Apex, LWC, Flows and MuleSoft. Salesforce Certified Revenue Cloud Consultant." />
+  <meta name="description" content="Kapil Makhija — Salesforce Developer (CPQ, Billing & Revenue Cloud). A portfolio delivered as an agent: don't read it, ask it." />
   <meta name="theme-color" content="#05070d" />
   <meta name="author" content="Kapil Makhija" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Kapil Makhija · Salesforce Developer" />
-  <meta property="og:description" content="Salesforce CPQ, Billing &amp; Revenue Cloud developer — 3+ years building Quote-to-Cash with Apex, LWC and Flows." />
+  <meta property="og:title" content="Kapil Makhija · Portfolio, delivered as an agent" />
+  <meta property="og:description" content="Salesforce CPQ, Billing &amp; Revenue Cloud developer. Don't read the portfolio. Ask it." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 
@@ -20,7 +20,6 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <!-- paint only the themed background until the stylesheet is in, so the raw HTML never flashes on refresh -->
   <style>
     html { background: #05070d; }
     html[data-theme="light"] { background: #eef0f5; }
@@ -30,23 +29,32 @@
   <script type="module" src="/src/main.js"></script>
 </head>
 <body class="is-loading">
+  <!-- liquid glass: a displacement filter that bends what is behind the glass (Chromium only) -->
+  <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="lg-refract" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="11" result="noise" />
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
 
-  <!-- ================= PRELOADER ================= -->
+  <!-- ================= BOOT: the agent starts up ================= -->
   <div class="loader" id="loader">
     <div class="loader-top">
-      <span>Portfolio</span>
+      <span>Kapil Makhija · Portfolio</span>
       <span>Salesforce Developer</span>
     </div>
-    <h1 class="loader-name" aria-label="Kapil Makhija">
-      <span class="ln"><span>Kapil</span></span>
-      <span class="ln"><span>Makhija</span></span>
-    </h1>
+    <div class="boot">
+      <p class="boot-k">Preparing Kapil's portfolio</p>
+      <ol class="boot-log" id="bootLog" aria-live="polite"></ol>
+    </div>
     <div class="loader-bottom">
       <div class="loader-bar"><i id="loaderBar"></i></div>
       <div class="loader-count"><span id="loaderCount">0</span>%</div>
     </div>
     <div class="loader-enter" id="loaderEnter">
-      <button class="enter-btn" data-sound="0"><span>Enter</span><em>→</em></button>
+      <button class="enter-btn" type="button"><span>Enter</span><em>→</em></button>
+      <small>With KIRA, Kapil's AI assistant · English &amp; हिंदी</small>
     </div>
   </div>
 
@@ -55,12 +63,12 @@
   <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- ================= NAV ================= -->
-  <header class="nav" id="nav">
-    <a href="#home" class="logo" data-magnetic><span>KM</span>Kapil Makhija</a>
+  <header class="nav glass refract" id="nav">
+    <button class="nav-grid" id="navGrid" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mMenu"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+    <a href="#home" class="logo" data-link data-magnetic>Kapil Makhija</a>
     <nav>
-      <a href="#agent" data-link>Agent K</a>
       <a href="#about" data-link>About</a>
-      <a href="#skills" data-link>Skills</a>
+      <a href="#tools" data-link>Skills</a>
       <a href="#experience" data-link>Experience</a>
       <a href="#projects" data-link>Projects</a>
       <a href="#certifications" data-link>Certifications</a>
@@ -68,222 +76,143 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
       </button>
-      <a href="#contact" class="nav-cta" data-link data-magnetic>Let's talk</a>
+      <a href="#contact" class="nav-cta" data-link data-magnetic>Hire me</a>
     </nav>
   </header>
+  <div class="m-menu" id="mMenu" aria-hidden="true">
+    <nav class="m-links" aria-label="Sections">
+      <a href="#about" data-link><span>About</span></a>
+      <a href="#tools" data-link><span>Skills</span></a>
+      <a href="#experience" data-link><span>Experience</span></a>
+      <a href="#projects" data-link><span>Projects</span></a>
+      <a href="#certifications" data-link><span>Certifications</span></a>
+      <a href="#contact" data-link><span>Contact</span></a>
+    </nav>
+    <p class="m-foot">Kapil Makhija · Salesforce Developer</p>
+  </div>
 
   <main>
-    <!-- ================= HERO (3D) ================= -->
-    <section id="home" class="hero">
-      <canvas id="webgl" aria-label="3D laptop showing an introduction"></canvas>
-
-      <div class="hero-fallback" id="heroFallback">
-        <h1>Hi, I'm Kapil Makhija</h1>
-        <p>Salesforce Developer · 3+ years</p>
-      </div>
-
-      <div class="hero-ui" id="heroUI">
-        <div class="hero-meta">
-          <p class="hm-label">( Salesforce Developer )</p>
-          <p class="hm-text">3+ years building Salesforce CPQ, Billing &amp; Revenue Cloud — end-to-end Quote-to-Cash with Apex, LWC &amp; Flows.</p>
-        </div>
-        <div class="hero-hint">
-          <p><span class="kbd">⌨</span> Press any key — the laptop types with you</p>
-        </div>
-        <div class="scroll-cue"><span>Scroll</span><i></i></div>
-      </div>
-    </section>
-
-    <!-- ================= AGENT K (scroll transition + guide) ================= -->
-    <section id="agent" class="agent" aria-label="Agent K, an AI guide to Kapil's portfolio">
-      <canvas id="agentCanvas" aria-hidden="true"></canvas>
-
-      <div class="agent-hud" aria-hidden="true">
-        <span class="hud tl">AGENT K // PORTFOLIO AGENT v1.0</span>
-        <span class="hud tr" id="agentHudStatus">● LINK ESTABLISHED</span>
-        <span class="hud bl">GROUNDED ON: KAPIL_MAKHIJA__C</span>
-        <span class="hud br" id="agentStep">30 TOOLS · 9 CLOUDS</span>
-        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-      </div>
-
-      <div class="agent-modes" id="agentModes" role="tablist" aria-label="Agent K views">
-        <button type="button" role="tab" data-mode="tech" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-          <span>Technologies</span>
-        </button>
-        <button type="button" role="tab" data-mode="agent" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="5"/><path d="M12 7V4"/><circle cx="12" cy="3" r="1"/><path d="M9.5 12v2M14.5 12v2"/></svg>
-          <span>Agent</span>
-        </button>
-        <button type="button" role="tab" data-mode="explore" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
-          <span>Explore</span>
-        </button>
-      </div>
-
-      <div class="agent-boot" id="agentBoot">
-        <p class="ab-k" id="agentBootLine">My stack</p>
-        <p class="ab-t" id="agentBootTitle">Tools, technologies &amp; <b>clouds</b> I work with</p>
-      </div>
-
-      <div class="agent-name" id="agentName"><b>Agent K</b><span>Kapil's portfolio agent</span></div>
-
-      <div class="agent-console" id="agentConsole">
-        <div class="ac-head">
-          <div class="ac-id">
-            <span class="ac-avatar"><i></i><i></i></span>
-            <div><b>Agent K</b><small id="agentStatus">Online · grounded on Kapil's data</small></div>
-          </div>
-          <div class="ac-tools">
-            <div class="ac-lang" id="agentLang" role="group" aria-label="Agent language">
-              <button type="button" data-lang="en" aria-pressed="true">EN</button>
-              <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
-            </div>
-            <button class="ac-voice" id="agentVoice" aria-pressed="false" type="button">
-              <span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">Voice off</span>
-            </button>
-          </div>
-        </div>
-        <div class="ac-log" id="agentLog" aria-live="polite"></div>
-        <div class="ac-chips" id="agentChips"></div>
-        <form class="ac-input" id="agentForm" autocomplete="off">
-          <input id="agentInput" type="text" maxlength="160" placeholder="Ask Agent K about Kapil…" aria-label="Ask Agent K a question" />
-          <button type="button" class="ac-mic" id="agentMic" aria-label="Talk to Agent K" title="Talk to Agent K">
+    <!-- ================= HERO: the agent ================= -->
+    <section id="home" class="hero" data-view="hero">
+      <div class="hero-inner container">
+        <p class="hero-status glass"><i></i><span>Open to new roles</span><em>Jaipur, India · Remote</em></p>
+        <h1 class="hero-title">
+          <span class="ht-line"><span>Kapil Makhija.</span></span>
+          <span class="ht-line grad"><span>Salesforce Developer.</span></span>
+        </h1>
+        <p class="hero-sub">
+          I build Quote-to-Cash on Salesforce: <b>CPQ, Billing and Revenue Cloud</b>, backed by Apex, LWC, Flows and
+          integrations. 3+ years, 7 certifications.
+        </p>
+        <p class="hero-kira"><span class="hk-dot" aria-hidden="true"></span>Ask <b>KIRA</b>, my AI assistant. It knows my work.</p>
+        <form class="hero-ask glass refract" id="heroAsk" autocomplete="off">
+          <input id="heroInput" type="text" maxlength="160" placeholder="Ask KIRA about Kapil…" aria-label="Ask KIRA about Kapil" />
+          <button type="button" class="ha-mic" id="heroMic" aria-label="Talk to KIRA">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
           </button>
-          <button type="submit" class="ac-send" aria-label="Send">↵</button>
+          <button type="submit" class="ha-send" aria-label="Ask">Ask</button>
         </form>
+        <div class="hero-chips" id="heroChips"></div>
       </div>
-
+      <p class="intro-cue">Scroll to ask KIRA <i></i></p>
+      <div class="hero-skills" aria-label="Skills">
+        <div class="hs-track"><span>Salesforce CPQ</span><span>Billing</span><span>Revenue Cloud</span><span>Quote-to-Cash</span><span>Agentforce</span><span>Data Cloud</span><span>Apex</span><span>LWC</span><span>Aura</span><span>Visualforce</span><span>Flows</span><span>JavaScript QCP</span><span>Logik.io</span><span>REST &amp; SOAP</span><span>MuleSoft</span><span>Copado</span><span>Opsera</span><span>Git</span><span>Jenkins</span><span>Sales Cloud</span><span>Service Cloud</span><span>Experience Cloud</span><span aria-hidden="true">Salesforce CPQ</span><span aria-hidden="true">Billing</span><span aria-hidden="true">Revenue Cloud</span><span aria-hidden="true">Quote-to-Cash</span><span aria-hidden="true">Agentforce</span><span aria-hidden="true">Data Cloud</span><span aria-hidden="true">Apex</span><span aria-hidden="true">LWC</span><span aria-hidden="true">Aura</span><span aria-hidden="true">Visualforce</span><span aria-hidden="true">Flows</span><span aria-hidden="true">JavaScript QCP</span><span aria-hidden="true">Logik.io</span><span aria-hidden="true">REST &amp; SOAP</span><span aria-hidden="true">MuleSoft</span><span aria-hidden="true">Copado</span><span aria-hidden="true">Opsera</span><span aria-hidden="true">Git</span><span aria-hidden="true">Jenkins</span><span aria-hidden="true">Sales Cloud</span><span aria-hidden="true">Service Cloud</span><span aria-hidden="true">Experience Cloud</span></div>
+      </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
-    <section id="about" class="section about">
+
+
+    <!-- ================= SCENE 1 · PROFILE ================= -->
+    <section id="about" class="scene about" data-view="about">
       <div class="container">
-        <p class="eyebrow"><span>01</span> About</p>
+        <p class="kicker">About</p>
         <p class="statement" data-words>
           I'm Kapil — a Salesforce Developer with 3+ years delivering Salesforce CPQ, Billing and Revenue Cloud
           solutions. I build Quote-to-Cash end to end: pricing automation, product configuration, contract lifecycle,
           renewals, amendments and revenue recognition — backed by Apex, LWC, Flows and MuleSoft integrations.
         </p>
-        <div class="about-stats">
-          <div class="stat"><b data-count="3">0</b><sup>+</sup><span>Years on the<br />Salesforce platform</span></div>
-          <div class="stat"><b data-count="7">0</b><span>Certifications, incl.<br />Revenue Cloud Consultant</span></div>
-          <div class="stat"><b>Q2C</b><span>Quote-to-Cash,<br />end to end</span></div>
+        <div class="numbers">
+          <div class="num"><b><span data-count="3">0</span><sup>+</sup></b><span>years on the Salesforce platform</span></div>
+          <div class="num"><b><span data-count="7">0</span></b><span>certifications, incl. Revenue Cloud Consultant</span></div>
+          <div class="num"><b>Q2C</b><span>Quote-to-Cash, end to end</span></div>
         </div>
+        <button class="ask-link" type="button" data-ask="about"><i></i>Ask KIRA about Kapil <em>↗</em></button>
       </div>
     </section>
 
-    <!-- ================= MARQUEE ================= -->
-    <section class="marquee-wrap" aria-hidden="true">
-      <div class="marquee"><div class="marquee-track" data-dir="-1">
-        <span>Salesforce CPQ</span><i>✦</i><span>Revenue Cloud</span><i>✦</i><span>Billing</span><i>✦</i><span>Quote-to-Cash</span><i>✦</i><span>Apex</span><i>✦</i><span>LWC</span><i>✦</i>
-        <span>Salesforce CPQ</span><i>✦</i><span>Revenue Cloud</span><i>✦</i><span>Billing</span><i>✦</i><span>Quote-to-Cash</span><i>✦</i><span>Apex</span><i>✦</i><span>LWC</span><i>✦</i>
-      </div></div>
-      <div class="marquee outline"><div class="marquee-track" data-dir="1">
-        <span>Sales Cloud</span><i>✦</i><span>Service Cloud</span><i>✦</i><span>MuleSoft</span><i>✦</i><span>Logik.io</span><i>✦</i><span>Copado</span><i>✦</i>
-        <span>Sales Cloud</span><i>✦</i><span>Service Cloud</span><i>✦</i><span>MuleSoft</span><i>✦</i><span>Logik.io</span><i>✦</i><span>Copado</span><i>✦</i>
-      </div></div>
-    </section>
 
-    <!-- ================= SKILLS ================= -->
-    <section id="skills" class="section">
-      <div class="container">
-        <p class="eyebrow"><span>02</span> Skills</p>
-        <h2 class="title" data-split>What I bring to the org</h2>
-        <div class="caps">
-          <div class="cap">
-            <span class="cap-i">01</span><h3>Quote-to-Cash</h3>
-            <ul><li>Salesforce CPQ</li><li>Salesforce Billing</li><li>Revenue Cloud</li><li>Pricing automation</li><li>Contract lifecycle &amp; renewals</li><li>Revenue recognition</li></ul>
-          </div>
-          <div class="cap">
-            <span class="cap-i">02</span><h3>Development</h3>
-            <ul><li>Apex, Triggers &amp; Batch Apex</li><li>Lightning Web Components</li><li>Aura &amp; Visualforce</li><li>Salesforce Flows</li><li>JavaScript QCP &amp; Logik.io</li></ul>
-          </div>
-          <div class="cap">
-            <span class="cap-i">03</span><h3>Clouds</h3>
-            <ul><li>Sales Cloud</li><li>Service Cloud</li><li>Experience Cloud</li><li>Partner Cloud</li></ul>
-          </div>
-          <div class="cap">
-            <span class="cap-i">04</span><h3>Integration</h3>
-            <ul><li>REST APIs</li><li>SOAP APIs</li><li>MuleSoft</li><li>Postman</li><li>Workbench</li></ul>
-          </div>
-          <div class="cap">
-            <span class="cap-i">05</span><h3>Languages</h3>
-            <ul><li>Apex</li><li>JavaScript</li><li>Java</li><li>HTML &amp; CSS</li><li>SQL, SOQL &amp; SOSL</li></ul>
-          </div>
-          <div class="cap">
-            <span class="cap-i">06</span><h3>DevOps &amp; delivery</h3>
-            <ul><li>Copado &amp; Opsera</li><li>Git, GitHub &amp; Jenkins</li><li>VS Code, Data Loader &amp; Jetstream</li><li>JIRA &amp; Azure DevOps</li><li>Agile / Scrum</li></ul>
-          </div>
+
+    <!-- ================= SKILLS: pinned, one stack per screen ================= -->
+    <section id="tools" class="scene skills" data-view="tools">
+      <div class="skills-pin container">
+        <p class="kicker">Skills</p>
+        <h2 class="skills-title" data-split>What I build with.</h2>
+        <div class="sk-stage">
+          <article class="sk"><span class="sk-n">01 / 06</span><h3>Quote-to-Cash</h3><p>Salesforce CPQ · Billing · Revenue Cloud · pricing automation · contract lifecycle · renewals · amendments · revenue recognition</p></article>
+          <article class="sk"><span class="sk-n">02 / 06</span><h3>Development</h3><p>Apex · Triggers · Batch Apex · Lightning Web Components · Aura · Visualforce · Salesforce Flows</p></article>
+          <article class="sk"><span class="sk-n">03 / 06</span><h3>Pricing logic</h3><p>JavaScript QCP · Logik.io · product &amp; price rules · discount schedules · Advanced Approvals</p></article>
+          <article class="sk"><span class="sk-n">04 / 06</span><h3>Clouds &amp; AI</h3><p>Agentforce · Data Cloud · Sales Cloud · Service Cloud · Experience Cloud · Partner Cloud</p></article>
+          <article class="sk"><span class="sk-n">05 / 06</span><h3>Integration</h3><p>REST &amp; SOAP APIs · MuleSoft · Postman · Workbench · Data Loader · SOQL &amp; SOSL</p></article>
+          <article class="sk"><span class="sk-n">06 / 06</span><h3>Delivery</h3><p>Copado · Opsera · Git &amp; GitHub · Jenkins · JIRA · Azure DevOps · Agile</p></article>
         </div>
+        <div class="sk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
 
-    <!-- ================= EXPERIENCE ================= -->
-    <section id="experience" class="section">
-      <div class="container">
-        <p class="eyebrow"><span>03</span> Experience</p>
-        <h2 class="title" data-split>Where I've been building</h2>
-        <div class="exp">
-          <div class="exp-line"><i></i></div>
-          <article class="exp-item">
-            <div class="exp-date">Oct 2023 — Present</div>
-            <div class="exp-body">
-              <h3>Salesforce Developer</h3>
-              <p class="exp-co">Aptclouds Software Solution · Jaipur, Rajasthan</p>
-              <ul>
-                <li>Implemented and customized Salesforce CPQ, Billing and Revenue Cloud solutions across multiple industry domains.</li>
-                <li>Developed end-to-end Quote-to-Cash processes, including pricing waterfall, contract lifecycle management and revenue recognition.</li>
-                <li>Automated order management, amendments, renewals and approval processes using Apex and Salesforce Flows.</li>
-                <li>Built scalable Lightning Web Components and Visualforce pages to improve user experience and business operations.</li>
-                <li>Integrated Salesforce with external systems using REST APIs, MuleSoft and third-party applications.</li>
-                <li>Managed deployments and releases with Copado, Git, Workbench and Opsera in Agile teams.</li>
-                <li>Worked with business stakeholders and cross-functional teams to deliver scalable solutions aligned with business needs.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="exp-item">
-            <div class="exp-date">Education</div>
-            <div class="exp-body">
-              <h3>Bachelor of Technology (B.Tech)</h3>
-              <p class="exp-co">Aryabhatta College of Engineering and Research Center · Ajmer, Rajasthan</p>
-              <ul>
-                <li>Graduated with a CGPA of 9.0.</li>
-              </ul>
-            </div>
-          </article>
+    <!-- ================= SCENE 3 · EXPERIENCE (pinned, one line at a time) ================= -->
+    <section id="experience" class="scene exp" data-view="experience">
+      <div class="exp-pin container">
+        <p class="kicker">Experience</p>
+        <div class="exp-head">
+          <span class="exp-when">Oct 2023 — Present</span>
+          <h2 class="exp-role">Salesforce Developer</h2>
+          <p class="exp-at">Aptclouds Software Solution · Jaipur, Rajasthan</p>
         </div>
+        <div class="exp-stage">
+          <span class="exp-count"><b>01</b> / 07</span>
+          <ol class="exp-points">
+            <li>Implemented and customized Salesforce CPQ, Billing and Revenue Cloud solutions across multiple industry domains.</li>
+            <li>Developed end-to-end Quote-to-Cash processes, including pricing waterfall, contract lifecycle management and revenue recognition.</li>
+            <li>Automated order management, amendments, renewals and approval processes using Apex and Salesforce Flows.</li>
+            <li>Built scalable Lightning Web Components and Visualforce pages to improve user experience and business operations.</li>
+            <li>Integrated Salesforce with external systems using REST APIs, MuleSoft and third-party applications.</li>
+            <li>Managed deployments and releases with Copado, Git, Workbench and Opsera in Agile teams.</li>
+            <li>Worked with business stakeholders and cross-functional teams to deliver scalable solutions aligned with business needs.</li>
+          </ol>
+        </div>
+        <div class="exp-bar"><i></i></div>
+        <p class="exp-edu"><b>B.Tech · CGPA 9.0</b> — Aryabhatta College of Engineering and Research Center, Ajmer</p>
       </div>
     </section>
 
-    <!-- ================= PROJECTS (horizontal scroll) ================= -->
-    <section id="projects" class="projects">
-      <div class="projects-head container">
-        <p class="eyebrow"><span>04</span> Selected work</p>
-        <h2 class="title" data-split>Projects</h2>
-      </div>
-      <div class="h-track" id="hTrack">
-        <article class="proj" style="--a:#00a1e0;--b:#7b5cff">
-          <div class="proj-art"><span>01</span><div class="orb"></div></div>
-          <div class="proj-info">
-            <p class="proj-tag">Sales · Service · Experience Cloud · Billing</p>
+    <!-- ================= SCENE 4 · PROJECTS (pinned, full-screen slides) ================= -->
+    <section id="projects" class="scene projects" data-view="projects">
+      <div class="proj-track" id="hTrack">
+        <div class="proj-intro">
+          <p class="kicker">Selected work</p>
+          <h2 class="giant-title">Three<br />case studies<span class="dot">.</span></h2>
+          <p class="proj-hint">Keep scrolling →</p>
+        </div>
+        <article class="slide" style="--a:#8e8e93;--b:#2997ff">
+          <span class="slide-n">01</span>
+          <div class="slide-body">
+            <p class="slide-tag">Sales · Service · Experience Cloud · Billing</p>
             <h3>Sales &amp; Service Cloud for a Payroll Company</h3>
             <p>Sales, Service, Experience and Partner Cloud features built with Apex, LWC and Aura. Flows that cut manual effort, REST integrations, legacy data migration, and Revenue Cloud Billing for invoicing and subscriptions.</p>
           </div>
         </article>
-        <article class="proj" style="--a:#1ec8ff;--b:#00d6a3">
-          <div class="proj-art"><span>02</span><div class="orb"></div></div>
-          <div class="proj-info">
-            <p class="proj-tag">Revenue Cloud · CPQ · Advanced Approvals</p>
+        <article class="slide" style="--a:#8e8e93;--b:#2997ff">
+          <span class="slide-n">02</span>
+          <div class="slide-body">
+            <p class="slide-tag">Revenue Cloud · CPQ · Advanced Approvals</p>
             <h3>Revenue Cloud / CPQ for a Legal Advisory Firm</h3>
             <p>Product bundles, pricing and product rules, discount schedules and approvals through the Advanced Approvals API. Renewals, amendments and Cancel &amp; Replace, plus REST integrations with eCommerce platforms.</p>
           </div>
         </article>
-        <article class="proj" style="--a:#7b5cff;--b:#ff5fa2">
-          <div class="proj-art"><span>03</span><div class="orb"></div></div>
-          <div class="proj-info">
-            <p class="proj-tag">CPQ · JavaScript QCP · Logik.io</p>
+        <article class="slide" style="--a:#8e8e93;--b:#2997ff">
+          <span class="slide-n">03</span>
+          <div class="slide-body">
+            <p class="slide-tag">CPQ · JavaScript QCP · Logik.io</p>
             <h3>Salesforce CPQ for a Cyber Security Firm</h3>
             <p>Complex quoting and pricing with JavaScript QCP and Logik.io rules, custom LWC quoting screens, and multi-amendment and multi-renewal scenarios. Shipped through Git, Jenkins and Opsera.</p>
           </div>
@@ -291,40 +220,92 @@
       </div>
     </section>
 
-    <!-- ================= CERTIFICATIONS ================= -->
-    <section id="certifications" class="section">
+    <!-- ================= SCENE 5 · CERTIFICATIONS: a credits roll ================= -->
+    <section id="certifications" class="scene certs" data-view="certifications">
       <div class="container">
-        <p class="eyebrow"><span>05</span> Certifications</p>
+        <p class="kicker">Certifications</p>
         <h2 class="title" data-split>Certified to deliver</h2>
-        <div class="cert-grid">
-          <article class="cert"><span class="cert-i">01</span><h3>Revenue Cloud Consultant</h3><p>Salesforce Certified</p></article>
-          <article class="cert"><span class="cert-i">02</span><h3>Data Cloud Consultant</h3><p>Salesforce Certified</p></article>
-          <article class="cert"><span class="cert-i">03</span><h3>Agentforce Specialist</h3><p>Salesforce Certified</p></article>
-          <article class="cert"><span class="cert-i">04</span><h3>AI Associate</h3><p>Salesforce Certified</p></article>
-          <article class="cert"><span class="cert-i">05</span><h3>Copado Fundamentals&nbsp;I</h3><p>Metadata Pipeline</p></article>
-          <article class="cert"><span class="cert-i">06</span><h3>Copado Fundamentals&nbsp;I</h3><p>Source Format Pipeline</p></article>
-          <article class="cert"><span class="cert-i">07</span><h3>Claude Code in Action</h3><p>Anthropic</p></article>
+        <ul class="cert-list">
+          <li><span class="cl-i">01</span><b>Revenue Cloud Consultant</b><em>Salesforce</em><i>✓ verified</i></li>
+          <li><span class="cl-i">02</span><b>Data Cloud Consultant</b><em>Salesforce</em><i>✓ verified</i></li>
+          <li><span class="cl-i">03</span><b>Agentforce Specialist</b><em>Salesforce</em><i>✓ verified</i></li>
+          <li><span class="cl-i">04</span><b>AI Associate</b><em>Salesforce</em><i>✓ verified</i></li>
+          <li><span class="cl-i">05</span><b>Copado Fundamentals I</b><em>Metadata Pipeline</em><i>✓ verified</i></li>
+          <li><span class="cl-i">06</span><b>Copado Fundamentals I</b><em>Source Format Pipeline</em><i>✓ verified</i></li>
+          <li><span class="cl-i">07</span><b>Claude Code in Action</b><em>Anthropic</em><i>✓ verified</i></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 0 · HOW IT WORKS: SaaS → AaaS (pinned) ================= -->
+    <section id="how" class="scene how" data-view="how">
+      <div class="how-pin">
+        <p class="kicker">Why an agent</p>
+        <div class="swap">
+          <h2 class="giant saas"><span>SaaS</span><i class="strike" aria-hidden="true"></i></h2>
+          <h2 class="giant aaas"><span>AaaS</span></h2>
+        </div>
+        <p class="swap-sub"><span class="s1">Software you operate is over.</span><span class="s2">Agents that do the work are here.</span></p>
+        <div class="loop-words" aria-label="How the agent works">
+          <div class="lw"><b>Perceive</b><span>You type, tap or talk.</span></div>
+          <div class="lw"><b>Reason</b><span>It calls tools over Kapil's data only.</span></div>
+          <div class="lw"><b>Act</b><span>It answers, then takes you there — or to Kapil.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
-    <section id="contact" class="section contact">
+    <!-- ================= SCENE 6 · CONTACT: hand off to the human ================= -->
+    <section id="contact" class="scene contact" data-view="contact">
       <div class="container">
-        <p class="eyebrow"><span>06</span> Contact</p>
-        <h2 class="mega" data-split>Let's build something great.</h2>
-        <p class="contact-sub">Open to Salesforce CPQ, Revenue Cloud and developer roles. Based in Jaipur, India.</p>
+        <p class="kicker">Contact</p>
+        <h2 class="mega" data-split>Let's build something together.</h2>
+        <p class="contact-sub">Open to Salesforce CPQ, Revenue Cloud, Agentforce and developer roles. Based in Jaipur, India.</p>
+        <a class="mail-big" href="mailto:kapilm3828@gmail.com" data-magnetic>kapilm3828@gmail.com<em>↗</em></a>
         <div class="contact-links">
-          <a class="btn primary" href="mailto:kapilm3828@gmail.com" data-magnetic><span>kapilm3828@gmail.com</span></a>
-          <a class="btn" href="https://www.linkedin.com/in/kapil-makhija-0314451a6" target="_blank" rel="noopener" data-magnetic><span>LinkedIn</span></a>
+          <a class="link-u" href="https://www.linkedin.com/in/kapil-makhija-0314451a6" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="link-u" href="#home" data-link>Ask the agent again ↑</a>
         </div>
       </div>
       <footer class="footer">
         <span>© <span id="year"></span> Kapil Makhija</span>
-        <span>Built with Three.js &amp; GSAP</span>
+        <span>Delivered as an agent · Three.js &amp; GSAP</span>
         <a href="#home" data-link>Back to top ↑</a>
       </footer>
     </section>
   </main>
+
+  <!-- ================= THE AGENT: docked everywhere ================= -->
+  <button class="agent-pill glass refract" id="agentPill" type="button" aria-label="Open KIRA">
+    <span class="ap-core" aria-hidden="true"></span>
+    <span class="ap-txt"><b>Ask KIRA</b><small id="agentPillStatus">Online</small></span>
+  </button>
+
+  <aside class="agent-panel glass" id="agentPanel" aria-label="KIRA, Kapil's portfolio agent">
+    <div class="ac-head">
+      <div class="ac-id">
+        <span class="ac-avatar" aria-hidden="true"></span>
+        <div><b>KIRA</b><small id="agentStatus">Online · grounded on Kapil's data</small></div>
+      </div>
+      <div class="ac-tools">
+        <div class="ac-lang" role="group" aria-label="Agent language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+        </div>
+        <button class="ac-voice" id="agentVoice" aria-pressed="false" type="button">
+          <span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">Voice off</span>
+        </button>
+        <button class="ac-close" id="agentClose" type="button" aria-label="Close the agent">✕</button>
+      </div>
+    </div>
+    <div class="ac-log" id="agentLog" aria-live="polite"></div>
+    <div class="ac-chips" id="agentChips"></div>
+    <form class="ac-input" id="agentForm" autocomplete="off">
+      <input id="agentInput" type="text" maxlength="160" placeholder="Ask KIRA about Kapil…" aria-label="Ask KIRA a question" />
+      <button type="button" class="ac-mic" id="agentMic" aria-label="Talk to KIRA" title="Talk to KIRA">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button type="submit" class="ac-send" aria-label="Send">↵</button>
+    </form>
+  </aside>
 </body>
 </html>

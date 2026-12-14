@@ -1,0 +1,4 @@
+Contact: mailto:kapilm3828@gmail.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, hi
+Canonical: https://kapilmak3828.github.io/.well-known/security.txt

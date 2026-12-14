@@ -1,0 +1,9 @@
+name = "kira-voice"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# replace with your clone's voice ID from ElevenLabs (Voices → your voice → ID)
+VOICE_ID = "REPLACE_WITH_YOUR_VOICE_ID"
+# the sites allowed to ask for speech (your GitHub Pages URL + local dev)
+ALLOWED_ORIGINS = "https://REPLACE.github.io,http://localhost:5173"
